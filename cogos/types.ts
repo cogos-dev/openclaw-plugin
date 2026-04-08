@@ -219,7 +219,7 @@ export interface CogOSPluginConfig {
 
 export const DEFAULT_CONFIG: CogOSPluginConfig = {
   enabled: true,
-  kernelUrl: "http://localhost:5100",
+  kernelUrl: "http://localhost:6931",
   taaProfile: "openclaw",
   defaultContextWindow: 200_000,
   tokensPerMessageEstimate: 250,

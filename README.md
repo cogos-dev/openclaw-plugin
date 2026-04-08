@@ -63,7 +63,7 @@ Configure via `openclaw.plugin.json` or gateway config:
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the plugin |
-| `kernelUrl` | string | `http://localhost:5100` | CogOS kernel HTTP endpoint |
+| `kernelUrl` | string | `http://localhost:6931` | CogOS kernel HTTP endpoint |
 | `taaProfile` | string | `"openclaw"` | TAA (Tiered Attentional Assembly) profile for context construction |
 | `defaultContextWindow` | number | `200000` | Fallback context window size if the model doesn't specify |
 | `tokensPerMessageEstimate` | number | `250` | Estimated tokens per message for iris tracking |
@@ -75,7 +75,7 @@ Configure in the gateway's `channels.cogbus` section:
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the event router |
-| `busEndpoint` | string | `http://localhost:5100` | CogOS kernel SSE endpoint |
+| `busEndpoint` | string | `http://localhost:6931` | CogOS kernel SSE endpoint |
 | `busId` | string | — | Bus ID to subscribe to |
 | `eventsChannel` | string | — | Discord channel ID for event dispatch |
 | `consumerIdentity` | string | `"openclaw@cogbus"` | Stable consumer identity for cursor tracking |
@@ -154,7 +154,7 @@ The plugin communicates with the CogOS kernel over HTTP. This is the complete in
   "name": "CogOS Kernel",
   "humanReadableId": "cogos-local",
   "description": "CogOS cognitive process daemon",
-  "url": "http://localhost:5100",
+  "url": "http://localhost:6931",
   "defaultModel": "cogos/auto",
   "models": [
     {
@@ -223,7 +223,7 @@ Pressure ranges:
 
 ## Requirements
 
-- A running [CogOS kernel](https://github.com/cogos-dev/cogos) (default: `localhost:5100`)
+- A running [CogOS kernel](https://github.com/cogos-dev/cogos) (default: `localhost:6931`)
 - [OpenClaw](https://github.com/nicepkg/openclaw) with plugin SDK support
 - Node.js 18+ (for `fetch` and `AbortSignal.timeout`)
 
