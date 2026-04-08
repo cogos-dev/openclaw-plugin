@@ -1,0 +1,9 @@
+{
+  "name": "@cogos/openclaw-plugin",
+  "version": "0.1.0",
+  "description": "CogOS foveated context engine for OpenClaw — iris-driven variable-resolution context injection",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  }
+}

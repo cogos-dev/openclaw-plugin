@@ -1,0 +1,19 @@
+{
+  "id": "cogbus",
+  "channels": [],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": { "type": "boolean", "default": true },
+      "busEndpoint": { "type": "string", "default": "http://localhost:5100" },
+      "busId": { "type": "string" },
+      "eventsChannel": { "type": "string" },
+      "consumerIdentity": { "type": "string", "default": "openclaw@cogbus" },
+      "eventTypes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": ["system.*", "agent.event.*", "agent.capabilities", "tool.invoke", "tool.result", "chat.error"]
+      }
+    }
+  }
+}

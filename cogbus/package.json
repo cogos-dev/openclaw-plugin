@@ -1,0 +1,9 @@
+{
+  "name": "@cogos/cogbus-plugin",
+  "version": "0.1.0",
+  "description": "CogBus event router — dispatches bus events to Discord #events channel",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  }
+}
