@@ -21,7 +21,7 @@ export interface CogBusPluginConfig {
 }
 
 export const DEFAULT_CONFIG: CogBusPluginConfig = {
-  busEndpoint: "http://localhost:5100",
+  busEndpoint: "http://localhost:6931",
   busId: "",
   eventsChannel: "",
   eventTypes: [

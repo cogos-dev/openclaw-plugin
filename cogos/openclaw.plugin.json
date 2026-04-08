@@ -5,7 +5,7 @@
     "type": "object",
     "properties": {
       "enabled": { "type": "boolean", "default": true },
-      "kernelUrl": { "type": "string", "default": "http://localhost:5100" },
+      "kernelUrl": { "type": "string", "default": "http://localhost:6931" },
       "taaProfile": { "type": "string", "default": "openclaw" },
       "defaultContextWindow": { "type": "number", "default": 200000 },
       "tokensPerMessageEstimate": { "type": "number", "default": 250 }

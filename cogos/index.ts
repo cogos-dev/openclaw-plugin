@@ -120,7 +120,7 @@ const cogosPlugin: OpenClawPluginDefinition = {
         {
           id: "local",
           label: "Local kernel",
-          hint: "CogOS kernel running at localhost:5100",
+          hint: "CogOS kernel running at localhost:6931",
           kind: "custom",
           run: async () => {
             // Verify kernel is reachable

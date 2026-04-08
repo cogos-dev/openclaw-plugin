@@ -5,7 +5,7 @@
     "type": "object",
     "properties": {
       "enabled": { "type": "boolean", "default": true },
-      "busEndpoint": { "type": "string", "default": "http://localhost:5100" },
+      "busEndpoint": { "type": "string", "default": "http://localhost:6931" },
       "busId": { "type": "string" },
       "eventsChannel": { "type": "string" },
       "consumerIdentity": { "type": "string", "default": "openclaw@cogbus" },
