@@ -81,6 +81,130 @@ Configure in the gateway's `channels.cogbus` section:
 | `consumerIdentity` | string | `"openclaw@cogbus"` | Stable consumer identity for cursor tracking |
 | `eventTypes` | string[] | `["system.*", "agent.event.*", ...]` | Glob patterns for event types to route |
 
+## Kernel API Contract
+
+The plugin communicates with the CogOS kernel over HTTP. This is the complete interface between the two systems.
+
+### Endpoints Called
+
+| Method | Endpoint | Purpose | Timeout |
+|--------|----------|---------|---------|
+| `GET` | `/health` | Liveness check, version, uptime | 2s |
+| `GET` | `/v1/card` | Kernel capabilities, available models, context limits | 5s |
+| `POST` | `/v1/context/foveated` | **Core endpoint** — request foveated context assembly | 10s |
+| `GET` | `/v1/debug/context` | Current attentional field state | 10s |
+| `GET` | `/v1/debug/last` | Last request's full debug snapshot | 10s |
+| `GET` | `/memory/search?query=...&limit=N` | Search workspace memory | 5s |
+| `GET` | `/memory/read?path=...` | Read a specific memory document | 5s |
+| `GET` | `/coherence/check` | Workspace drift detection | 5s |
+
+### Foveated Context Request → Response (the core loop)
+
+**Request** — `POST /v1/context/foveated`:
+```json
+{
+  "prompt": "the user's message text",
+  "iris": {
+    "size": 200000,    // total context window capacity (tokens)
+    "used": 45000      // tokens currently consumed
+  },
+  "profile": "openclaw",       // TAA profile name
+  "session_id": "abc123",      // optional: session continuity
+  "user_id": "agent-discord"   // optional: cross-surface identity
+}
+```
+
+**Response**:
+```json
+{
+  "context": "<!-- rendered context string injected before the prompt -->",
+  "tokens": 3200,              // tokens in the rendered context
+  "anchor": "deployment",      // extracted foveal center (what the user is focused on)
+  "goal": "deploy to staging", // extracted goal
+  "coherence_score": 0.95,     // workspace coherence at render time
+  "tier_breakdown": {
+    "tier1": 800,              // nucleus (identity, always present)
+    "tier2": 1200,             // knowledge (workspace docs, scored)
+    "tier3": 600,              // temporal (recent events, session)
+    "tier4": 600               // peripheral (ambient awareness)
+  },
+  "effective_budget": 8000,    // iris-adjusted token budget
+  "iris_pressure": 0.225,      // pressure at render time (used/size)
+  "blocks": [
+    {
+      "tier": "tier1",
+      "name": "nucleus",
+      "hash": "a1b2c3",
+      "tokens": 800,
+      "stability": 100,
+      "sources": [
+        { "uri": "cog://nucleus/identity", "title": "Identity" }
+      ]
+    }
+  ]
+}
+```
+
+### Kernel Card Response
+
+**Request** — `GET /v1/card`:
+```json
+{
+  "schemaVersion": "1",
+  "name": "CogOS Kernel",
+  "humanReadableId": "cogos-local",
+  "description": "CogOS cognitive process daemon",
+  "url": "http://localhost:5100",
+  "defaultModel": "cogos/auto",
+  "models": [
+    {
+      "id": "gemma4:e4b",
+      "name": "Gemma 4 E4B",
+      "provider": "ollama",
+      "limits": { "context": 131072, "output": 8192 }
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "taaAware": true,
+    "memoryIntegration": true,
+    "modelRouting": true,
+    "ucpHeaders": true
+  }
+}
+```
+
+### Data Flow
+
+```
+OpenClaw agent turn
+  │
+  ├─ 1. Plugin observes iris state (tokens used / available)
+  │
+  ├─ 2. POST /v1/context/foveated { prompt, iris, profile }
+  │     │
+  │     └─ CogOS kernel:
+  │        ├─ Extract anchor + goal from prompt
+  │        ├─ Compute iris pressure (used / size)
+  │        ├─ Score workspace chunks via TRM + salience
+  │        ├─ Allocate tier budgets based on pressure
+  │        ├─ Render context at variable resolution
+  │        └─ Return assembled context string + metadata
+  │
+  ├─ 3. Plugin prepends context to agent's prompt
+  │
+  ├─ 4. Agent generates response with full workspace awareness
+  │
+  └─ 5. On compaction: iris opens wider → next turn gets richer context
+```
+
+### Error Handling
+
+- All endpoints return `null` on failure (network error, timeout, non-2xx)
+- The plugin degrades gracefully: if the kernel is unavailable, no context is injected and the agent continues without workspace awareness
+- Kernel availability is cached for 30 seconds to avoid hammering a dead endpoint
+- The `before_agent_start` hook has priority 10 (runs before memory plugins)
+
 ## How iris pressure tracking works
 
 The `IrisTracker` maintains per-session state:
@@ -105,11 +229,13 @@ Pressure ranges:
 
 ## Part of the CogOS ecosystem
 
-- [cogos-dev/cogos](https://github.com/cogos-dev/cogos) — The kernel
-- [cogos-dev/constellation](https://github.com/cogos-dev/constellation) — Local model constellation
-- [cogos-dev/mod3](https://github.com/cogos-dev/mod3) — Multi-model TTS channel server
-- [cogos-dev/charts](https://github.com/cogos-dev/charts) — Helm charts for deployment
-- [cogos-dev/desktop](https://github.com/cogos-dev/desktop) — Desktop application
+- [cogos-dev/cogos](https://github.com/cogos-dev/cogos) — The kernel (what it IS)
+- [cogos-dev/constellation](https://github.com/cogos-dev/constellation) — Distributed trust (how it TRUSTS)
+- [cogos-dev/mod3](https://github.com/cogos-dev/mod3) — Modality bus (how it ACTS)
+- [cogos-dev/skills](https://github.com/cogos-dev/skills) — Plugin marketplace (what it CAN DO)
+- [cogos-dev/research](https://github.com/cogos-dev/research) — Theory (why it WORKS)
+- [cogos-dev/charts](https://github.com/cogos-dev/charts) — Deployment (how it DEPLOYS)
+- [cogos-dev/desktop](https://github.com/cogos-dev/desktop) — Native app (how you USE it)
 
 ## License
 
