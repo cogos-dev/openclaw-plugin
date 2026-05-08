@@ -1,6 +1,6 @@
 # CogOS OpenClaw Plugin
 
-Foveated context engine for [OpenClaw](https://github.com/nicepkg/openclaw) — iris-driven variable-resolution context injection from a [CogOS](https://github.com/cogos-dev/cogos) kernel.
+Foveated context engine for [OpenClaw](https://github.com/nicepkg/openclaw) — iris-driven variable-resolution context injection from a [CogOS](https://github.com/myrgic/cogos) kernel.
 
 ## What it does
 
@@ -40,7 +40,7 @@ Clone into your OpenClaw extensions directory:
 
 ```bash
 cd /path/to/openclaw/extensions/
-git clone https://github.com/cogos-dev/openclaw-plugin.git
+git clone https://github.com/myrgic/openclaw-plugin.git
 
 # Or symlink individual plugins
 ln -s /path/to/openclaw-plugin/cogos ./cogos
@@ -223,19 +223,19 @@ Pressure ranges:
 
 ## Requirements
 
-- A running [CogOS kernel](https://github.com/cogos-dev/cogos) (default: `localhost:6931`)
+- A running [CogOS kernel](https://github.com/myrgic/cogos) (default: `localhost:6931`)
 - [OpenClaw](https://github.com/nicepkg/openclaw) with plugin SDK support
 - Node.js 18+ (for `fetch` and `AbortSignal.timeout`)
 
 ## Part of the CogOS ecosystem
 
-- [cogos-dev/cogos](https://github.com/cogos-dev/cogos) — The kernel (what it IS)
-- [cogos-dev/constellation](https://github.com/cogos-dev/constellation) — Distributed trust (how it TRUSTS)
-- [cogos-dev/mod3](https://github.com/cogos-dev/mod3) — Modality bus (how it ACTS)
-- [cogos-dev/skills](https://github.com/cogos-dev/skills) — Plugin marketplace (what it CAN DO)
-- [cogos-dev/research](https://github.com/cogos-dev/research) — Theory (why it WORKS)
-- [cogos-dev/charts](https://github.com/cogos-dev/charts) — Deployment (how it DEPLOYS)
-- [cogos-dev/desktop](https://github.com/cogos-dev/desktop) — Native app (how you USE it)
+- [myrgic/cogos](https://github.com/myrgic/cogos) — The kernel (what it IS)
+- [myrgic/constellation](https://github.com/myrgic/constellation) — Distributed trust (how it TRUSTS)
+- [myrgic/mod3](https://github.com/myrgic/mod3) — Modality bus (how it ACTS)
+- [myrgic/skills](https://github.com/myrgic/skills) — Plugin marketplace (what it CAN DO)
+- [myrgic/research](https://github.com/myrgic/research) — Theory (why it WORKS)
+- [myrgic/charts](https://github.com/myrgic/charts) — Deployment (how it DEPLOYS)
+- [myrgic/desktop](https://github.com/myrgic/desktop) — Native app (how you USE it)
 
 ## License
 

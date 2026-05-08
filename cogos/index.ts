@@ -8,7 +8,7 @@
 // - Foveal center (WHERE): CogOS infers from anchor+goal extraction
 // - Iris width (HOW MUCH): Observed here from remaining context capacity
 //
-// See: .cog/mem/semantic/insights/elastic-context-negotiation.cog.md
+// See: semantic/insights/elastic-context-negotiation.cog.md
 
 import type { OpenClawPluginApi, OpenClawPluginDefinition } from "openclaw/plugin-sdk";
 import { Type } from "@sinclair/typebox";
